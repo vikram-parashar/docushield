@@ -1,0 +1,32 @@
+pipeline:
+  name: docushield_lakeflow
+  environment: local
+
+paths:
+  raw_input_dir: sample_data
+  checkpoint_dir: .checkpoints/docushield
+  bronze_table: main.docushield.bronze_documents
+  silver_invoices_table: main.docushield.silver_invoices
+  silver_manifests_table: main.docushield.silver_manifests
+  silver_claims_table: main.docushield.silver_claims
+  quarantine_table: main.docushield.quarantine_dead_letter
+  gold_summary_table: main.docushield.gold_entity_activity
+
+supported_doc_types:
+  - invoice
+  - shipping_manifest
+  - insurance_claim
+
+extraction:
+  min_confidence_score: 0.75
+  line_item_tolerance: 0.01
+  supported_currencies:
+    - USD
+    - EUR
+    - GBP
+    - INR
+
+clustering:
+  cluster_columns:
+    - ingestion_date
+    - entity_id
