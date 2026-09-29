@@ -1,0 +1,17 @@
+{
+  "doc_id": "CLM-2026-8802",
+  "doc_type": "insurance_claim",
+  "ingestion_date": "2026-12-15",
+  "entity_id": "",
+  "currency": "USD",
+  "total_amount": null,
+  "extraction_confidence_hint": 0.42,
+  "line_items": [
+    {
+      "description": "Unverified roof patch estimate",
+      "quantity": 1,
+      "unit_price": null,
+      "line_total": null
+    }
+  ]
+}

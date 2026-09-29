@@ -1,0 +1,23 @@
+{
+  "doc_id": "INV-2026-1001",
+  "doc_type": "invoice",
+  "ingestion_date": "2026-12-15",
+  "entity_id": "VEND-042",
+  "vendor_name": "Apex Industrial Supply",
+  "currency": "USD",
+  "total_amount": 1250.00,
+  "line_items": [
+    {
+      "description": "Heavy-duty steel brackets",
+      "quantity": 10,
+      "unit_price": 85.00,
+      "line_total": 850.00
+    },
+    {
+      "description": "Calibrated torque wrench",
+      "quantity": 2,
+      "unit_price": 200.00,
+      "line_total": 400.00
+    }
+  ]
+}

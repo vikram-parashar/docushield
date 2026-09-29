@@ -1,0 +1,23 @@
+{
+  "invoice_number": "INV-2026-1002",
+  "document_type": "invoice",
+  "received_date": "2026-12-15",
+  "supplier_id": "VEND-042",
+  "supplier_name": "Apex Industrial Supply",
+  "ccy": "USD",
+  "grand_total": 640.00,
+  "items": [
+    {
+      "item_desc": "Nitrile chemical gloves (box of 100)",
+      "qty": 8,
+      "price_per_unit": 25.00,
+      "amount": 200.00
+    },
+    {
+      "item_desc": "Safety goggles anti-fog",
+      "qty": 20,
+      "price_per_unit": 22.00,
+      "amount": 440.00
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "doc_id": "SHP-2026-501",
+  "doc_type": "shipping_manifest",
+  "ingestion_date": "2026-12-15",
+  "entity_id": "CARRIER-19",
+  "carrier_name": "BlueRidge Freight",
+  "origin": "Chicago, IL",
+  "destination": "Columbus, OH",
+  "currency": "USD",
+  "total_amount": 1800.00,
+  "line_items": [
+    {
+      "description": "Skid 01 - Industrial motors",
+      "quantity": 6,
+      "unit_price": 300.00,
+      "line_total": 1800.00
+    }
+  ]
+}

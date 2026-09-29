@@ -1,0 +1,17 @@
+{
+  "manifest_id": "SHP-2026-502",
+  "document_type": "shipping_manifest",
+  "ingestion_date": "2026-12-15",
+  "carrier_code": "CARRIER-19",
+  "route": "Chicago, IL -> Detroit, MI",
+  "ccy": "USD",
+  "total_charge": 950.00,
+  "cargo_lines": [
+    {
+      "item_desc": "Crated valves",
+      "qty": 5,
+      "price_per_unit": 190.00,
+      "amount": 950.00
+    }
+  ]
+}

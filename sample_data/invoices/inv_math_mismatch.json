@@ -1,0 +1,23 @@
+{
+  "doc_id": "INV-2026-1003",
+  "doc_type": "invoice",
+  "ingestion_date": "2026-12-15",
+  "entity_id": "VEND-099",
+  "vendor_name": "Northstar Logistics Parts",
+  "currency": "USD",
+  "total_amount": 999.00,
+  "line_items": [
+    {
+      "description": "Pallet jack wheel kit",
+      "quantity": 3,
+      "unit_price": 100.00,
+      "line_total": 300.00
+    },
+    {
+      "description": "Shrink wrap rolls",
+      "quantity": 4,
+      "unit_price": 50.00,
+      "line_total": 200.00
+    }
+  ]
+}
