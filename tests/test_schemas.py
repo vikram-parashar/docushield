@@ -116,3 +116,41 @@ def test_invalid_currency_missing_entity_or_bad_total_raises() -> None:
 
     with pytest.raises(ValidationError):
         InvoiceRecord(**{**base, "total_amount": "-5.00"})
+
+import json
+from copy import deepcopy
+from pathlib import Path
+
+from docushield.normalizer import normalize_document_payload
+
+
+def test_normalizer_maps_drifted_invoice_without_mutating_input() -> None:
+    fixture_path = Path("sample_data/invoices/inv_drifted.json")
+    raw = json.loads(fixture_path.read_text(encoding="utf-8"))
+    snapshot = deepcopy(raw)
+
+    normalized = normalize_document_payload(raw, source_file_hash=SAMPLE_HASH)
+    record = InvoiceRecord.model_validate(normalized)
+
+    assert raw == snapshot
+    assert record.doc_id == "INV-2026-1002"
+    assert record.entity_id == "VEND-042"
+    assert record.currency == "USD"
+    assert record.total_amount == Decimal("640.00")
+    assert len(record.line_items) == 2
+    assert record.line_items[0].description == "Nitrile chemical gloves (box of 100)"
+    assert record.line_items[0].line_total == Decimal("200.00")
+
+
+def test_normalizer_maps_drifted_manifest_fixture() -> None:
+    fixture_path = Path("sample_data/manifests/manifest_drifted.json")
+    raw = json.loads(fixture_path.read_text(encoding="utf-8"))
+
+    normalized = normalize_document_payload(raw, source_file_hash=SAMPLE_HASH)
+    record = ShippingManifestRecord.model_validate(normalized)
+
+    assert record.doc_id == "SHP-2026-502"
+    assert record.doc_type == "shipping_manifest"
+    assert record.entity_id == "CARRIER-19"
+    assert record.total_amount == Decimal("950.00")
+    assert record.line_items[0].line_total == Decimal("950.00")
